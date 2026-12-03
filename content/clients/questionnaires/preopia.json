@@ -644,7 +644,7 @@
     {
       "id": "cahier-v1",
       "titre": "Cahier des charges V1",
-      "intro": "La version 1 remplace FileMaker. Sa fin est prévue fin avril 2027.",
+      "intro": "La version 1 remplace FileMaker. Sa fin est prévue fin mai 2027.",
       "blocs": [
         {
           "type": "paragraphe",
