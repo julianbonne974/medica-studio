@@ -287,6 +287,18 @@
       "Les patients sous analogues du GLP-1 relèvent d'une autre entrée (voir consignes.glp1)."
     ],
     enfant: { valeur: null, mention: A_RENSEIGNER + " (aucun délai pédiatrique lu à la source ; le patient fictif de 7 ans a besoin d'une règle d'équipe)" },
+    // V3.2 : règle d'équipe donnée par le Dr Vempaire (questionnaire du 30/11/2026), lue par le socle des maquettes React.
+    // « enfant » reste tel quel pour les maquettes HTML.
+    enfantEquipe: {
+      solides: 6, laitMaternel: 4, liquidesClairs: 2,
+      libelles: {
+        solides: "Dernier repas solide ou lait 2e âge",
+        laitMaternel: "Dernier repas lait maternel ou lait 1er âge",
+        liquidesClairs: "Dernière boisson claire"
+      },
+      exemplesLiquidesClairs: "eau sans gaz, sirop à l'eau, jus sans pulpe",
+      source: "Règle d'équipe, Dr T. Vempaire, réponse au questionnaire du 30/11/2026"
+    },
     risqueRegurgitation: { valeur: null, mention: A_RENSEIGNER + " (délais des patients à risque de régurgitation non lus à la source)" }
   };
 
@@ -888,7 +900,7 @@
       "Toute valeur sans source lue vaut null, avec la mention « à renseigner par l'équipe ».",
       "La maquette emploie « proposition », jamais « recommandation » ni « décision » (ADR 0007).",
       "Les règles s'appliquent à la procédure programmée d'un adulte ; aucune règle pédiatrique n'a été lue (patient fictif de 7 ans : à renseigner par l'équipe).",
-      "Le texte FileMaker de donnees.js « A R R E T E R : SINTROM 5 JOURS AVANT, RELAIS LOVENOX » est une consigne historique fictive : la RFE 2026 propose J-4 pour l'acénocoumarol (J-6 pour la warfarine) et un relais selon l'indication de l'AVK."
+      "La consigne fictive de donnees.js pour SINTROM dit « dernière prise à J-4 » (consigne de l'équipe confirmée par le Dr Vempaire le 30/11/2026, V3.2) ; la RFE 2026 propose J-4 pour l'acénocoumarol (J-6 pour la warfarine) et un relais selon l'indication de l'AVK."
     ],
     sources: S
   };

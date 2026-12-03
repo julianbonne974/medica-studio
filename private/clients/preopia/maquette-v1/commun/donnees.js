@@ -82,7 +82,7 @@
     fiche({ id: "c02", patient: "p02", intervention: "PROTHESE TOTALE DE HANCHE", precision: "DROIT", heure: "08:00", heureCs: "08:00", chirurgien: chirurgiens[1], anesthesiste: anesthesistes[1], poids: "92", taille: "171", ta: "15/8", pouls: "64",
       atcdChir: "APPENDICECTOMIE", atcdMed: "HTA, DIABETE NID, INFARCTUS (2019)", traitements: "SINTROM, COVERSYL, GLUCOPHAGE", allergies: "PENICILLINE", signes: "DYSPNEE D'EFFORT", nyha: "II",
       cardio: "B.D.C. REGULIERS", souffle: "SANS SOUFFLE", pulmo: "POUMONS SECS", ecg: "RS PR NL", intubation: "RAS", mallampati: "II", dtm: "> 7", asa: "III", gs: "A+",
-      conclusion: "HOSPIT/ AG / INFOS DONNEES", consignes: "- A R R E T E R : SINTROM 5 JOURS AVANT, RELAIS LOVENOX", premedication: "CATAPRESSAN 75 µ ALD", horaire: "A 6H",
+      conclusion: "HOSPIT/ AG / INFOS DONNEES", consignes: "- A R R E T E R : SINTROM, DERNIERE PRISE A J-4, RELAIS LOVENOX", premedication: "CATAPRESSAN 75 µ ALD", horaire: "A 6H",
       docs: { consultation: "pret", consignes: "a-faire", consentement: "pret" } }),
     fiche({ id: "c03", patient: "p03", intervention: "CESARIENNE", heure: "08:30", heureCs: "08:30", chirurgien: chirurgiens[2], anesthesiste: anesthesistes[2], poids: "74", taille: "160", ta: "11/7", pouls: "88",
       atcdChir: "RAS", atcdMed: "RAS", traitements: "PAS DE TRAITEMENT", allergies: "NON CONNUES", signes: "RAS", grossesses: "2", intubation: "RAS", mallampati: "II", dtm: "> 7", asa: "II", gs: "B+",
@@ -411,6 +411,34 @@
   };
   P.consultations.forEach(function (c) {
     var a = ajoutsV31[c.id];
+    if (!a) return;
+    for (var k in a) c[k] = a[k];
+  });
+
+  // V3.2 (réponses du Dr Vempaire au questionnaire de validation, 30/11/2026), clés ajoutées seulement, lues par le socle des
+  // maquettes React (V2-A, V2-B, V3) ; les maquettes HTML ne les lisent pas. Listes de l'équipe, qui remplacent les listes
+  // d'exemple : antécédents « Métabolique et rénal », anesthésie prévue, prémédication (libellés tels quels), réactions
+  // allergiques. Libellé long d'ALA non donné : rien n'est inventé.
+  P.listesV32 = {
+    comoMetab: ["DIABETE TYPE 1", "DIABETE TYPE 2", "DYSLIPIDEMIE", "INSUFFISANCE RENALE CHRONIQUE"],
+    anesthesie: ["AG", "RA", "APD", "AMAC", "ALR", "AMPB", "ALA"],
+    anesthesieLib: { RA: "rachianesthésie", AMAC: "anesthésie locale de l'œil", AMPB: "anesthésie péribulbaire" },
+    premedication: ["Catapressan 75 µg", "Catapressan 150 µg", "Catapressan 50 µg", "Midazolam 3 mg PO", "CATAPRESSAN 75 µ ALD", "PARACETAMOL 1G",
+      "CEFAZOLINE 2g", "CATAPRESSAN 150 ALD µ+PARACETAMOL 1G", "CATAPRESSAN 75µ ALD+ PARACETAMOL 1 G", "CATAPRESSAN 150 ALD+PARACETAMOL 1G+ Profenid 100mg",
+      "PARACETAMOL 1g + KETOPROFENE 100mg", "PARACETAMOL 1 + KETOPROFENE 100 + PANTOPRAZOLE 20", "Aérosols Ventoline 5mg h-1",
+      "AEROSOLS ATROVENT 0.5mg + BRICANYL 5mg H-1", "RANIPLEX 300mg si césarienne"],
+    reactionsAllergie: ["Exanthème", "Énanthème", "Prurit", "Urticaire", "Œdème de Quincke", "Choc anaphylactique"]
+  };
+  // Réactions fictives reprises dans la nouvelle liste ; ordonnances fictives (texte libre du médecin), classique et à 100 %.
+  var ajoutsV32 = {
+    c01: { ordoTexte: "PARACETAMOL 1 g : 1 comprimé toutes les 6 heures si douleur, pendant 3 jours au plus" },
+    c02: { reactions: { PENICILLINE: "Urticaire" },
+      ordoAld: "Bilan biologique avant l'intervention : glycémie à jeun, HbA1c, créatininémie",
+      ordoHorsAld: "PARACETAMOL 1 g : 1 comprimé toutes les 6 heures si douleur, pendant 3 jours au plus" },
+    c05: { reactions: { IODE: "Œdème de Quincke" } }
+  };
+  P.consultations.forEach(function (c) {
+    var a = ajoutsV32[c.id];
     if (!a) return;
     for (var k in a) c[k] = a[k];
   });
