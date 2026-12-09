@@ -9,10 +9,10 @@
       "id": "v3",
       "libelle": "V3",
       "titre": "Version proposée",
-      "description": "La journée du médecin, telle qu'elle s'affichera : la liste du jour à l'ouverture, la consultation du patient suivant, l'impression de la veille. Le reste du logiciel (patients, questionnaires, visite pré-anesthésique, bloc, activité, réglages) est rangé dans la barre latérale. Même contenu que la V2, avec l'aide à la décision dans un panneau que l'on ouvre quand on en a besoin. Mise à jour du 3 décembre, d'après les réponses du Dr Vempaire : secrétaires autorisées à compléter la partie médicale, ordonnances classiques et à 100 % imprimées en fin de consultation, listes de l'équipe (prémédication, réactions allergiques, antécédents métaboliques, techniques d'anesthésie), jeûne de l'enfant, affichage vertical en deux colonnes par défaut. Mise à jour du 25 novembre, après la réunion : consultation en trois colonnes, affichage vertical (deux variantes, à choisir dans le bouton « Maquette »), antécédent d'intubation difficile repris d'une consultation à l'autre, encadré rouge à l'écran et sur la feuille imprimée, précisions des antécédents en étiquettes, examens complémentaires en texte libre, plusieurs techniques d'anesthésie, bouton « Fin de consultation » qui imprime les documents, impression de la veille limitée aux feuilles de consultation. Les remarques du 7 novembre restent intégrées (réaction par allergie, posologie, jeûne en heures, prémédication multiple, état général, cadre obstétrique).",
+      "description": "La journée du médecin, telle qu'elle s'affichera : la liste du jour à l'ouverture, la consultation du patient suivant, l'impression de la veille. Le reste du logiciel (patients, questionnaires, visite pré-anesthésique, bloc, activité, réglages) est rangé dans la barre latérale. Même contenu que la V2, avec l'aide à la décision dans un panneau que l'on ouvre quand on en a besoin. Mise à jour du 9 décembre : un écran « Reprise FileMaker », dans Administration, montre comment l'équipe tranchera les cas douteux de la reprise des bases de Cardella et de Mamao (patients à rapprocher, fiches corrigées dans les deux cliniques, dossiers à annuler). Mise à jour du 3 décembre, d'après les réponses du Dr Vempaire : secrétaires autorisées à compléter la partie médicale, ordonnances classiques et à 100 % imprimées en fin de consultation, listes de l'équipe (prémédication, réactions allergiques, antécédents métaboliques, techniques d'anesthésie), jeûne de l'enfant, affichage vertical en deux colonnes par défaut. Mise à jour du 25 novembre, après la réunion : consultation en trois colonnes, affichage vertical (deux variantes, à choisir dans le bouton « Maquette »), antécédent d'intubation difficile repris d'une consultation à l'autre, encadré rouge à l'écran et sur la feuille imprimée, précisions des antécédents en étiquettes, examens complémentaires en texte libre, plusieurs techniques d'anesthésie, bouton « Fin de consultation » qui imprime les documents, impression de la veille limitée aux feuilles de consultation. Les remarques du 7 novembre restent intégrées (réaction par allergie, posologie, jeûne en heures, prémédication multiple, état général, cadre obstétrique).",
       "dossier": "v3",
       "entree": "v3/index.html",
-      "miseAJour": "2026-12-03"
+      "miseAJour": "2026-12-09"
     },
     {
       "id": "v1",
@@ -39,7 +39,7 @@
       "description": "Le contenu de la V2, pensé pour le clavier : palette de commandes, raccourcis affichés à côté de chaque bouton, liste du jour et fiche côte à côte, aide à la décision dans un panneau latéral. Pour un médecin qui enchaîne les consultations sur un poste fixe.",
       "dossier": "v2a-console",
       "entree": "v2a-console/index.html",
-      "miseAJour": "2026-12-03"
+      "miseAJour": "2026-12-09"
     },
     {
       "id": "v2b",
@@ -48,7 +48,7 @@
       "description": "La V2 au doigt : une étape à la fois, grandes cibles, listes de valeurs en tiroir, mode bloc lisible pour la visite pré-anesthésique. Conçue pour la tablette, elle reste utilisable sur un poste.",
       "dossier": "v2b-tablette",
       "entree": "v2b-tablette/index.html",
-      "miseAJour": "2026-12-03"
+      "miseAJour": "2026-12-09"
     }
   ],
   "scenarios": [
